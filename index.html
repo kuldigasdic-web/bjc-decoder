@@ -17,7 +17,7 @@
       <p class="password-length" id="passwordLength"></p>
     </div>
     <div class="input-wrapper">
-      <input type="text" id="passwordInput" autocomplete="off" spellcheck="false" placeholder="Raksti šeit..." />
+      <textarea id="passwordInput" autocomplete="off" spellcheck="false" placeholder="Raksti šeit..." rows="3"></textarea>
       <div class="input-display" id="inputDisplay"></div>
     </div>
     <button class="submit-btn" id="submitBtn">Iesniegt</button>
@@ -28,7 +28,7 @@
   </div>
 
   <script>
-    const SECRET_KEYWORD = "Šodien mēs redzējām kā izskatās četri kiberdrošības paņēmieni"; // Case-insensitive target password or sentence[cite: 5]
+    const SECRET_KEYWORD = "Šodien mēs redzējām kā izskatās četri kiberdrošības paņēmieni"; // Case-insensitive target password or sentence
 
     const passwordInput = document.getElementById('passwordInput');
     const passwordLengthEl = document.getElementById('passwordLength');
@@ -49,7 +49,7 @@
       const maxChars = SECRET_KEYWORD.length;
       const wordCount = getWordCount(SECRET_KEYWORD);
 
-      // Keep character length enforcement for the input field[cite: 5]
+      // Keep character length enforcement for the input field
       passwordInput.maxLength = maxChars;
       passwordLengthEl.textContent = `Vārdu skaits: ${wordCount}`;
 
@@ -79,9 +79,9 @@
         if (evaluated) {
           const charUpper = char.toUpperCase();
           if (secretUpper.includes(charUpper)) {
-            span.className = 'char-orange'; // Symbol exists in target password[cite: 5]
+            span.className = 'char-orange'; // Symbol exists in target password
           } else {
-            span.className = 'char-normal'; // Incorrect symbols retain default text color[cite: 5]
+            span.className = 'char-normal'; // Incorrect symbols retain default text color
           }
         } else {
           span.className = 'char-normal';
@@ -89,6 +89,13 @@
 
         inputDisplay.appendChild(span);
       }
+
+      syncScroll();
+    }
+
+    function syncScroll() {
+      inputDisplay.scrollTop = passwordInput.scrollTop;
+      inputDisplay.scrollLeft = passwordInput.scrollLeft;
     }
 
     function checkPassword() {
@@ -116,8 +123,11 @@
       updateDisplay(false);
     });
 
+    passwordInput.addEventListener('scroll', syncScroll);
+
     passwordInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
+        e.preventDefault();
         checkPassword();
       }
     });
