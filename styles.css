@@ -60,6 +60,17 @@ h1 {
   width: 100%;
 }
 
+/* Shared typography and box spacing so the mirrored overlay matches the textarea */
+textarea#passwordInput,
+.input-display {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1rem;
+}
+
 /* Mirror overlay for character coloring */
 .input-display {
   position: absolute;
@@ -67,28 +78,24 @@ h1 {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 1rem 1.25rem;
-  font-family: inherit;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-align: center;
   pointer-events: none;
-  white-space: pre;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  overflow-y: auto;
+  text-align: center;
   border: 2px solid transparent;
+  scrollbar-width: none;
 }
 
-input[type="text"] {
+.input-display::-webkit-scrollbar {
+  display: none;
+}
+
+textarea#passwordInput {
   width: 100%;
-  padding: 1rem 1.25rem;
-  font-family: inherit;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
+  height: 105px;
+  resize: none;
   text-align: center;
   background-color: #EEEEE6;
   border: 2px solid #212621;
@@ -96,15 +103,16 @@ input[type="text"] {
   color: transparent; /* Visually hidden, rendered by .input-display */
   caret-color: #212621;
   outline: none;
+  overflow-y: auto;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Placeholder styling when input is empty */
-input[type="text"]:placeholder-shown {
+textarea#passwordInput:placeholder-shown {
   color: #475569;
 }
 
-input[type="text"]:focus {
+textarea#passwordInput:focus {
   border-color: #64748b;
   box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.15);
 }
@@ -182,3 +190,4 @@ input[type="text"]:focus {
     opacity: 1;
   }
 }
+```[cite: 5, 8, 9]
